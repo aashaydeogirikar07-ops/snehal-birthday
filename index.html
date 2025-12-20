@@ -6,5 +6,27 @@
 <body style="text-align:center; font-family:Arial;">
   <h1>🎉 Happiest Birthday Snehal.... and my dear SAKHII...  🎂</h1>
   <p>Wishing you lots of happiness and success.... and soo much love from you SHREE💖</p>
-</body>
+<div id="timer" style="font-size:22px; margin-top:20px; color:#d63384;"></div>
+
+<script>
+  const targetDate = new Date(2026, 0, 2, 23, 59, 0).getTime();
+
+  setInterval(function () {
+    const now = new Date().getTime();
+    const diff = targetDate - now;
+
+    if (diff <= 0) {
+      document.getElementById("timer").innerHTML = "🎉 Happy Birthday! 🎂";
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("timer").innerHTML =
+      `⏳ Countdown: ${days}d ${hours}h ${minutes}m ${seconds}s`;
+  }, 1000);
+</script> </body>
 </html>
