@@ -5,6 +5,7 @@
   const hoursEl = document.getElementById("hours");
   const minutesEl = document.getElementById("minutes");
   const secondsEl = document.getElementById("seconds");
+
   const card = document.getElementById("card");
 
   const timer = setInterval(() => {
@@ -42,58 +43,9 @@
   function yesClicked() {
     document.getElementById("yes").classList.remove("hidden");
     launchFireworks();
-    crazyTab();
-    vibratePhone();
-
-    setTimeout(() => {
-      sendWhatsApp();
-    }, 1500);
   }
 
-  /* 😈 NO button runs away */
-  function runAway() {
-    const btn = document.getElementById("noBtn");
-    btn.style.position = "absolute";
-    btn.style.left = Math.random() * 80 + "vw";
-    btn.style.top = Math.random() * 80 + "vh";
-  }
-
-  /* 🤯 Crazy tab animation */
-  function crazyTab() {
-    const titles = [
-      "💍 SHE SAID YES ❤️",
-      "👑 Snehal 👑",
-      "💖 FOREVER 💖",
-      "🥹 I’M THE LUCKIEST 🥹",
-      "❤️❤️❤️❤️❤️",
-      "YES YES YES 💍"
-    ];
-
-    let i = 0;
-    setInterval(() => {
-      document.title = titles[i % titles.length];
-      i++;
-    }, 700);
-  }
-
-  /* 📳 Phone vibration */
-  function vibratePhone() {
-    if (navigator.vibrate) {
-      navigator.vibrate([200, 100, 200, 100, 300]);
-    }
-  }
-
-  /* 📲 Auto WhatsApp message */
-  function sendWhatsApp() {
-    const message = encodeURIComponent(
-      "YES ❤️🥹 I choose you, today and always 💍✨"
-    );
-    const phoneNumber = "918446932169";
-    const url = `https://wa.me/${phoneNumber}?text=${message}`;
-    window.open(url, "_blank");
-  }
-
-  /* ❤️ Floating hearts */
+  /* Floating hearts */
   setInterval(() => {
     const heart = document.createElement("div");
     heart.className = "heart";
@@ -103,7 +55,7 @@
     setTimeout(() => heart.remove(), 8000);
   }, 400);
 
-  /* 🎆 Fireworks */
+  /* Fireworks */
   function launchFireworks() {
     setInterval(() => {
       for (let i = 0; i < 25; i++) {
